@@ -7,16 +7,20 @@ import (
 	"testing"
 )
 
+const goodLink = "ror2mm://v1/install/thunderstore.io/Alice/MoreCompany/2.0.0/"
+
+var badLinks = []string{
+	"https://thunderstore.io/x", "ror2mm://v2/install/thunderstore.io/A/B/1.0.0/", "ror2mm://v1/install/evil.io/A/B/1.0.0/",
+	"ror2mm://v1/install/thunderstore.io/A/B/latest/", "ror2mm://v1/install/thunderstore.io/A/../1.0.0/",
+	"ror2mm://v1/install/thunderstore.io/A/B/1.0.0/?x=1", "ror2mm://u@v1/install/thunderstore.io/A/B/1.0.0/",
+}
+
 func TestParseLink(t *testing.T) {
-	r, err := ParseLink("ror2mm://v1/install/thunderstore.io/Alice/MoreCompany/2.0.0/")
+	r, err := ParseLink(goodLink)
 	if err != nil || r != (Ref{"Alice", "MoreCompany", "2.0.0"}) {
 		t.Fatalf("%+v %v", r, err)
 	}
-	for _, bad := range []string{
-		"https://thunderstore.io/x", "ror2mm://v2/install/thunderstore.io/A/B/1.0.0/", "ror2mm://v1/install/evil.io/A/B/1.0.0/",
-		"ror2mm://v1/install/thunderstore.io/A/B/latest/", "ror2mm://v1/install/thunderstore.io/A/../1.0.0/",
-		"ror2mm://v1/install/thunderstore.io/A/B/1.0.0/?x=1", "ror2mm://u@v1/install/thunderstore.io/A/B/1.0.0/",
-	} {
+	for _, bad := range badLinks {
 		if _, err := ParseLink(bad); err == nil {
 			t.Errorf("accepted %s", bad)
 		}
@@ -44,16 +48,12 @@ func TestParseLinkRefusesEscapesQueryAndFragment(t *testing.T) {
 }
 
 func FuzzParseLink(f *testing.F) {
+	f.Add(goodLink)
+	for _, raw := range badLinks {
+		f.Add(raw)
+	}
 	for _, raw := range []string{
-		"ror2mm://v1/install/thunderstore.io/Alice/MoreCompany/2.0.0/",
 		"ror2mm://v1/install/thunderstore.io/Ns/Name/1.2.3/",
-		"https://thunderstore.io/x",
-		"ror2mm://v2/install/thunderstore.io/A/B/1.0.0/",
-		"ror2mm://v1/install/evil.io/A/B/1.0.0/",
-		"ror2mm://v1/install/thunderstore.io/A/B/latest/",
-		"ror2mm://v1/install/thunderstore.io/A/../1.0.0/",
-		"ror2mm://v1/install/thunderstore.io/A/B/1.0.0/?x=1",
-		"ror2mm://u@v1/install/thunderstore.io/A/B/1.0.0/",
 		"ror2mm://v1/install/thunderstore.io/../x/1.0.0/",
 		"ror2mm://v1/install/thunderstore.io/a/b/c/",
 		"ror2mm://v1/install/thunderstore.io/Alice/More%43ompany/2.0.0/",

@@ -338,15 +338,16 @@ func TestUploadRefusesPartBoundsThatOverflow(t *testing.T) {
 	}
 }
 
-func TestUploaderChecksWhereTheSiteSendsTheZip(t *testing.T) {
-	t.Parallel()
+type storageCase struct {
+	name    string
+	allowed []string
+	parts   []uploadPart
+	ok      bool
+}
+
+var storageCases = func() []storageCase {
 	part := func(u string) uploadPart { return uploadPart{URL: u} }
-	tests := []struct {
-		name    string
-		allowed []string
-		parts   []uploadPart
-		ok      bool
-	}{
+	return []storageCase{
 		{"one named host", nil, []uploadPart{part("https://s3.example/a"), part("https://s3.example/b")}, true},
 		{"the site itself", nil, []uploadPart{part("https://thunderstore.io/a")}, true},
 		{"split across hosts", nil, []uploadPart{part("https://s3.example/a"), part("https://other.example/b")}, false},
@@ -373,7 +374,11 @@ func TestUploaderChecksWhereTheSiteSendsTheZip(t *testing.T) {
 		{"on the allow-list", []string{"S3.example"}, []uploadPart{part("https://s3.example:443/a")}, true},
 		{"off the allow-list", []string{"s3.example"}, []uploadPart{part("https://evil.example/a")}, false},
 	}
-	for _, tt := range tests {
+}()
+
+func TestUploaderChecksWhereTheSiteSendsTheZip(t *testing.T) {
+	t.Parallel()
+	for _, tt := range storageCases {
 		up := NewUploader(nil, "https://thunderstore.io/", "")
 		up.AllowStorageHosts(tt.allowed...)
 		if err := up.checkStorage(tt.parts); (err == nil) != tt.ok {
@@ -715,12 +720,13 @@ func FuzzStorageURL(f *testing.F) {
 }
 
 func FuzzCheckStorage(f *testing.F) {
-	f.Add("https://s3.example/a", "https://s3.example/b")
-	f.Add("https://s3.example/a", "https://other.example/b")
-	f.Add("https://169.254.169.254/a", "")
-	f.Add("https://[::1]:9000/a", "")
-	f.Add("https://thunderstore.io/a", "")
-	f.Add("https://s3.example:443/a", "")
+	for _, c := range storageCases {
+		a, b := c.parts[0].URL, ""
+		if len(c.parts) > 1 {
+			b = c.parts[1].URL
+		}
+		f.Add(a, b)
+	}
 	f.Fuzz(func(t *testing.T, a, b string) {
 		up := NewUploader(nil, "https://thunderstore.io/", "")
 		parts := []uploadPart{{URL: a}}

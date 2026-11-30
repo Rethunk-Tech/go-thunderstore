@@ -75,24 +75,26 @@ func TestCategories(t *testing.T) {
 	}
 }
 
+var dependencyCases = map[string]Dependency{
+	"BepInEx-BepInExPack-5.4.2100": {"BepInEx", "BepInExPack", "5.4.2100"},
+	"Ab_c1-My_Mod_2-0.1.0-beta.1":  {},
+	"x-y-1.0.0":                    {"x", "y", "1.0.0"},
+	"a-b-c-1.0.0":                  {},
+	"Team-Name-../../x?y":          {},
+	"Te/am-Name-1.0.0":             {},
+	"Team-Na.me-1.0.0":             {},
+	"-Name-1.0.0":                  {},
+	"NS--1.0.0":                    {},
+	"NS-Name-":                     {},
+	"NS-1.0.0":                     {},
+	"plain":                        {},
+	"":                             {},
+	"Ab_c1-My_Mod_2-10.20.30":      {"Ab_c1", "My_Mod_2", "10.20.30"},
+}
+
 func TestParseDependency(t *testing.T) {
 	t.Parallel()
-	for in, want := range map[string]Dependency{
-		"BepInEx-BepInExPack-5.4.2100": {"BepInEx", "BepInExPack", "5.4.2100"},
-		"Ab_c1-My_Mod_2-0.1.0-beta.1":  {},
-		"x-y-1.0.0":                    {"x", "y", "1.0.0"},
-		"a-b-c-1.0.0":                  {},
-		"Team-Name-../../x?y":          {},
-		"Te/am-Name-1.0.0":             {},
-		"Team-Na.me-1.0.0":             {},
-		"-Name-1.0.0":                  {},
-		"NS--1.0.0":                    {},
-		"NS-Name-":                     {},
-		"NS-1.0.0":                     {},
-		"plain":                        {},
-		"":                             {},
-		"Ab_c1-My_Mod_2-10.20.30":      {"Ab_c1", "My_Mod_2", "10.20.30"},
-	} {
+	for in, want := range dependencyCases {
 		d, err := ParseDependency(in)
 		if (err == nil) != (want != Dependency{}) || d != want {
 			t.Errorf("ParseDependency(%q) = %v, %v; want %v", in, d, err, want)
@@ -104,22 +106,7 @@ func TestParseDependency(t *testing.T) {
 }
 
 func FuzzParseDependency(f *testing.F) {
-	for _, in := range []string{
-		"BepInEx-BepInExPack-5.4.2100",
-		"Ab_c1-My_Mod_2-0.1.0-beta.1",
-		"x-y-1.0.0",
-		"a-b-c-1.0.0",
-		"Team-Name-../../x?y",
-		"Te/am-Name-1.0.0",
-		"Team-Na.me-1.0.0",
-		"-Name-1.0.0",
-		"NS--1.0.0",
-		"NS-Name-",
-		"NS-1.0.0",
-		"plain",
-		"",
-		"Ab_c1-My_Mod_2-10.20.30",
-	} {
+	for in := range dependencyCases {
 		f.Add(in)
 	}
 	f.Fuzz(func(t *testing.T, s string) {

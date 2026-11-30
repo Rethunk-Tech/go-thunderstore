@@ -227,17 +227,19 @@ func TestAReadListingRetainsDependencyIndexesAsVarints(t *testing.T) {
 	}
 }
 
+var githubRepoCases = map[string]string{
+	"https://github.com/Ns/Repo":         "Ns/Repo",
+	"https://www.github.com/Ns/Repo.git": "Ns/Repo",
+	"https://github.com/Ns/Repo/tree/x":  "Ns/Repo",
+	"https://github.com/Ns":              "",
+	"https://github.com/../Repo":         "",
+	"https://gitlab.com/Ns/Repo":         "",
+	"not a url":                          "",
+}
+
 func TestGitHubRepoReadsOnlyRepositoryAddresses(t *testing.T) {
 	t.Parallel()
-	for raw, want := range map[string]string{
-		"https://github.com/Ns/Repo":         "Ns/Repo",
-		"https://www.github.com/Ns/Repo.git": "Ns/Repo",
-		"https://github.com/Ns/Repo/tree/x":  "Ns/Repo",
-		"https://github.com/Ns":              "",
-		"https://github.com/../Repo":         "",
-		"https://gitlab.com/Ns/Repo":         "",
-		"not a url":                          "",
-	} {
+	for raw, want := range githubRepoCases {
 		if got := githubRepo(raw); got != want {
 			t.Errorf("githubRepo(%q) = %q, want %q", raw, got, want)
 		}
@@ -260,13 +262,11 @@ func TestSlimKeepsEveryVersion(t *testing.T) {
 }
 
 func FuzzGithubRepo(f *testing.F) {
-	for _, raw := range []string{
-		"https://github.com/Ns/Repo", "https://www.github.com/Ns/Repo.git", "https://github.com/Ns/Repo/tree/x",
-		"https://github.com/Ns", "https://github.com/../Repo", "https://gitlab.com/Ns/Repo", "not a url",
-		"https://github.com/Alice/MoreCompany.git", "",
-	} {
+	for raw := range githubRepoCases {
 		f.Add(raw)
 	}
+	f.Add("https://github.com/Alice/MoreCompany.git")
+	f.Add("")
 	f.Fuzz(func(t *testing.T, raw string) {
 		got := githubRepo(raw)
 		if got == "" {
