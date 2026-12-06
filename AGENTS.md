@@ -4,11 +4,6 @@ Package `thunderstore` reads Thunderstore's package index into an on-disk compac
 and parses `ror2mm://` links and `manifest.json`. Installers and mod managers import it. It imports no consumer
 package, only go-github, go-httpkit, go-safefs and go-semverish; search ranking, installing and wording a player reads stay in the caller.
 
-## Gate
-
-`gate` is the command. Each override in `.gate.toml` is there because a runner
-cannot resolve that check from PATH.
-
 ## Shape
 
 - `Client` is the only holder of state (memo, build locks, refresh bookkeeping); nothing is process-wide, so tests
