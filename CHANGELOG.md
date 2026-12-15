@@ -6,6 +6,12 @@ Notable changes to `go-thunderstore`. The format follows
 
 ## [Unreleased]
 
+## [0.4.3] - 2026-12-14
+
+### Changed
+
+- Dependencies updated (go-httpkit v0.3.3, go-safefs v0.10.1, go-semverish v0.3.2); CI pins and gate config refreshed.
+
 ## [0.4.2] - 2026-11-21
 
 ### Fixed
