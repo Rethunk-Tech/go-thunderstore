@@ -11,7 +11,7 @@ tool (
 )
 
 require (
-	github.com/Rethunk-Tech/go-github v0.3.1
+	github.com/Rethunk-Tech/go-github v0.3.2
 	github.com/Rethunk-Tech/go-httpkit v0.3.3
 	github.com/Rethunk-Tech/go-safefs v0.10.1
 	github.com/Rethunk-Tech/go-semverish v0.3.2

@@ -42,8 +42,8 @@ github.com/OpenPeeDeeP/depguard/v2 v2.3.0 h1:AzcyrJSVScO5DztG8NB5XSKNeuxqgFsLQf+
 github.com/OpenPeeDeeP/depguard/v2 v2.3.0/go.mod h1:s0C87mbhDHS0xxt0K9kkxb+w+W1mdvgUyajfFs4AcfI=
 github.com/Rethunk-Tech/go-desktopenv v0.9.4 h1:N5cT08H5wu1sqa34w8TgEhuVCIu9zUjWu3HDwPLZ4/w=
 github.com/Rethunk-Tech/go-desktopenv v0.9.4/go.mod h1:qPESOP8hwzEvsuHipg5G3if+oHGP9gTjbKY8abqUK+I=
-github.com/Rethunk-Tech/go-github v0.3.1 h1:CxetCGpvrEqpxsEW9aeM5EHRYiV3v82Wh0HV+As6MFE=
-github.com/Rethunk-Tech/go-github v0.3.1/go.mod h1:MxsSTZn1Hx9nAVqihdatmgVXNPCvjt/PGlsBIzuZx6U=
+github.com/Rethunk-Tech/go-github v0.3.2 h1:124tsyucF5b/cTf+g0ezCX0LGjnJj6G0+LO9hCKZPKQ=
+github.com/Rethunk-Tech/go-github v0.3.2/go.mod h1:vVN5bu0T+t+0E23x5cZXqx7lLCn8cRBsRuWJW/czXB4=
 github.com/Rethunk-Tech/go-httpkit v0.3.3 h1:JaC3XPDv/LzC+Yqup4IW8SWpqL7c5JIzgUCgWtMaIm4=
 github.com/Rethunk-Tech/go-httpkit v0.3.3/go.mod h1:Mgw5f1tZoRz9g6Wh4dg1fW9jumGyhvytfif5tx69zFQ=
 github.com/Rethunk-Tech/go-safefs v0.10.1 h1:B4HFZfvMfIfsEO+xSmagfSPp+edeoFc+RodI6lSlXFo=
