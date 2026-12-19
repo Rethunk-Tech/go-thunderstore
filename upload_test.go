@@ -2,7 +2,7 @@ package thunderstore
 
 import (
 	"context"
-	"crypto/md5" // #nosec G501 -- checks the Content-MD5 the upload sends
+	"crypto/md5"
 	"crypto/tls"
 	"crypto/x509"
 	"encoding/base64"
@@ -37,7 +37,7 @@ func TestUploaderFollowsTheCLIProtocol(t *testing.T) {
 		body, _ := io.ReadAll(r.Body)
 		switch {
 		case r.Method == http.MethodPut:
-			sum := md5.Sum(body) // #nosec G401 -- the header under test
+			sum := md5.Sum(body)
 			want := map[string]string{"/part/1": "01234", "/part/2": "56789"}[r.URL.Path]
 			if string(body) != want || r.Header.Get("Content-MD5") != base64.StdEncoding.EncodeToString(sum[:]) {
 				t.Errorf("part %s = %q", r.URL.Path, body)

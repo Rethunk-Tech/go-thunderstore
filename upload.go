@@ -3,7 +3,7 @@ package thunderstore
 import (
 	"bytes"
 	"context"
-	"crypto/md5" // #nosec G501 -- S3's Content-MD5 integrity header
+	"crypto/md5" //nolint:gosec // S3's Content-MD5 integrity header
 	"encoding/base64"
 	"encoding/json"
 	"errors"
@@ -441,7 +441,7 @@ func (u *Uploader) putPart(ctx context.Context, data []byte, part uploadPart) (s
 		return "", fmt.Errorf("thunderstore asked for part %d outside the file", part.PartNumber)
 	}
 	chunk := data[part.Offset : part.Offset+part.Length]
-	sum := md5.Sum(chunk) // #nosec G401 -- S3's Content-MD5 integrity header
+	sum := md5.Sum(chunk) //nolint:gosec // S3's Content-MD5 integrity header
 	target, err := storageURL(part.URL, u.site)
 	if err != nil {
 		return "", err
